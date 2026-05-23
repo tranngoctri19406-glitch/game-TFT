@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1076426a2b2122d448b3089cb4f4ecc7, type: 3}
+  m_Name: BossStage_06
+  m_EditorClassIdentifier: 
+  stageName: Stage 1
+  stageNumber: 1
+  normalMonsters: []
+  normalMonsterCount: 4
+  normalMonsterStarLevel: 1
+  bossMonster: {fileID: 11400000, guid: dc652cad35541f74b81e697b1dca6d72, type: 2}
+  bossStarLevel: 3
+  bossCoordinate: {x: 3, y: 3}
+  rewardGold: 5
