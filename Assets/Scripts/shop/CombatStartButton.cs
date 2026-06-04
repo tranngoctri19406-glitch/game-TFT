@@ -9,101 +9,82 @@ public class CombatStartButton : MonoBehaviour
     [SerializeField] private Button button;
     [SerializeField] private TMP_Text buttonText;
 
-    [Header("Auto Find")]
-    [SerializeField] private string combatButtonObjectName = "CombatButton";
-
     [Header("Text")]
     [SerializeField] private string planningText = "Đánh";
-    [SerializeField] private string combatText = "Dừng";
+    [SerializeField] private string combatText = "Đang đánh";
 
     private void Awake()
     {
-        FindReferences();
-        SetupButton();
-        RefreshText();
-    }
-
-    private void OnEnable()
-    {
-        FindReferences();
-        SetupButton();
-        RefreshText();
-    }
-
-    private void Update()
-    {
-        RefreshText();
-    }
-
-    private void FindReferences()
-    {
-        if (bossRunManager == null)
-        {
-            bossRunManager = FindObjectOfType<BossRunManager>();
-        }
-
         if (button == null)
         {
             button = GetComponent<Button>();
         }
 
-        if (button == null)
+        if (buttonText == null)
         {
-            GameObject buttonObject = GameObject.Find(combatButtonObjectName);
-
-            if (buttonObject != null)
-            {
-                button = buttonObject.GetComponent<Button>();
-            }
+            buttonText = GetComponentInChildren<TMP_Text>();
         }
-
-        if (buttonText == null && button != null)
-        {
-            buttonText = button.GetComponentInChildren<TMP_Text>(true);
-        }
-    }
-
-    private void SetupButton()
-    {
-        if (button == null)
-        {
-            Debug.LogWarning("[CombatStartButton] Missing Button. Hãy gắn script này vào CombatButton hoặc gán Button thủ công.");
-            return;
-        }
-
-        button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(OnButtonClicked);
-    }
-
-    private void OnButtonClicked()
-    {
-        FindReferences();
 
         if (bossRunManager == null)
         {
-            Debug.LogWarning("[CombatStartButton] Missing BossRunManager.");
-            return;
+            bossRunManager = FindObjectOfType<BossRunManager>();
         }
 
-        if (CombatManager.IsCombatRunning)
+        if (button != null)
         {
-            Debug.Log("[CombatStartButton] Stop combat by BossRunManager.");
-            bossRunManager.ForceEndCurrentCombat();
-        }
-        else
-        {
-            Debug.Log("[CombatStartButton] Start combat by BossRunManager.");
-            bossRunManager.StartCurrentStage();
+            button.onClick.RemoveListener(OnButtonClicked);
+            button.onClick.AddListener(OnButtonClicked);
         }
     }
 
-    private void RefreshText()
+    private void Update()
     {
-        if (buttonText == null)
+        RefreshButtonUI();
+    }
+
+    private void OnDestroy()
+    {
+        if (button != null)
+        {
+            button.onClick.RemoveListener(OnButtonClicked);
+        }
+    }
+
+    public void OnButtonClicked()
+    {
+        if (bossRunManager == null)
+        {
+            Debug.LogError("[CombatStartButton] BossRunManager NULL.");
+            return;
+        }
+
+        // Chỉ gọi nút đánh.
+        // Không được gọi ForceEndCurrentCombat ở đây.
+        bossRunManager.OnCombatButtonPressed();
+    }
+
+    private void RefreshButtonUI()
+    {
+        if (bossRunManager == null)
         {
             return;
         }
 
-        buttonText.text = CombatManager.IsCombatRunning ? combatText : planningText;
+        if (buttonText != null)
+        {
+            if (bossRunManager.CurrentState == RoundState.Combat)
+            {
+                buttonText.text = combatText;
+            }
+            else
+            {
+                buttonText.text = planningText;
+            }
+        }
+
+        if (button != null)
+        {
+            button.interactable = bossRunManager.CurrentState != RoundState.Combat;
+        }
     }
 }

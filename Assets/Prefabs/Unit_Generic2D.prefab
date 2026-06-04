@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -869741799029807946}
   - component: {fileID: -8899719634713448809}
   - component: {fileID: -3527654950720548700}
+  - component: {fileID: 8625538943154277865}
   m_Layer: 0
   m_Name: Unit_Generic2D
   m_TagString: Untagged
@@ -174,10 +175,40 @@ MonoBehaviour:
   identity: {fileID: 0}
   health: {fileID: 0}
   unitTeam: {fileID: 0}
+  combatAnimator: {fileID: 8625538943154277865}
   attackRange: 1.25
   moveSpeed: 2.4
   rotateSpeed: 12
   targetSearchInterval: 0.25
+  printDebug: 1
+--- !u!114 &8625538943154277865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390102376696738042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23d17ffc1a306745b7d9c80480f6119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visualRoot: {fileID: 0}
+  weaponRoot: {fileID: 0}
+  idleBobAmount: 0.035
+  idleBobSpeed: 2.2
+  moveBobAmount: 0.07
+  moveBobSpeed: 9
+  moveTiltAmount: 5
+  attackDuration: 0.22
+  meleeLungeDistance: 0.28
+  rangedRecoilDistance: 0.18
+  rangedAttackThreshold: 2.5
+  weaponSwingAngle: 55
+  hitDuration: 0.12
+  hitShakeAmount: 0.08
+  deathDuration: 0.35
+  deathFallAngle: 82
 --- !u!1 &3146597102559368038
 GameObject:
   m_ObjectHideFlags: 0

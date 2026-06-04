@@ -12,8 +12,8 @@ public class TraitManager : MonoBehaviour
 
     [Header("UI Layout")]
     [SerializeField] private Vector2 panelPosition = new Vector2(12f, 60f);
-    [SerializeField] private Vector2 panelSize = new Vector2(230f, 270f);
-    [SerializeField] private Vector2 rowSize = new Vector2(215f, 44f);
+    [SerializeField] private Vector2 panelSize = new Vector2(280f, 500f);   // FIX: panel rộng và cao hơn
+    [SerializeField] private Vector2 rowSize = new Vector2(260f, 90f);      // FIX: row cao hơn (44 → 90)
 
     [Header("Update")]
     [SerializeField] private float refreshInterval = 0.25f;
@@ -81,7 +81,7 @@ public class TraitManager : MonoBehaviour
 
             VerticalLayoutGroup layout = panelObject.GetComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(8, 8, 8, 8);
-            layout.spacing = 6;
+            layout.spacing = 8;                          // FIX: spacing tăng nhẹ
             layout.childControlWidth = true;
             layout.childControlHeight = false;
             layout.childForceExpandWidth = true;
@@ -109,34 +109,37 @@ public class TraitManager : MonoBehaviour
         rowBackground.color = HexToColor("#1E293BAA");
 
         HorizontalLayoutGroup rowLayout = rowObject.GetComponent<HorizontalLayoutGroup>();
-        rowLayout.padding = new RectOffset(8, 8, 6, 6);
-        rowLayout.spacing = 8;
+        rowLayout.padding = new RectOffset(10, 10, 8, 8);
+        rowLayout.spacing = 10;
         rowLayout.childControlWidth = false;
         rowLayout.childControlHeight = true;
         rowLayout.childForceExpandWidth = false;
         rowLayout.childForceExpandHeight = true;
         rowLayout.childAlignment = TextAnchor.MiddleLeft;
 
+        // FIX: icon 48x48 thay vì 28x28
         GameObject iconObject = new GameObject("Icon", typeof(RectTransform), typeof(Image));
         iconObject.transform.SetParent(rowObject.transform, false);
 
         RectTransform iconRect = iconObject.GetComponent<RectTransform>();
-        iconRect.sizeDelta = new Vector2(28f, 28f);
+        iconRect.sizeDelta = new Vector2(48f, 48f);      // FIX: 28 → 48
 
         Image iconImage = iconObject.GetComponent<Image>();
         iconImage.color = GetTraitColor(trait);
 
+        // FIX: text rect và font lớn hơn
         GameObject textObject = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
         textObject.transform.SetParent(rowObject.transform, false);
 
         RectTransform textRect = textObject.GetComponent<RectTransform>();
-        textRect.sizeDelta = new Vector2(165f, 36f);
+        textRect.sizeDelta = new Vector2(190f, 74f);     // FIX: 165x36 → 190x74
 
         TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
-        text.fontSize = 12f;
+        text.fontSize = 24f;                             // FIX: 12 → 18
         text.alignment = TextAlignmentOptions.MidlineLeft;
         text.color = HexToColor("#F8FAFCFF");
         text.richText = true;
+        text.enableWordWrapping = true;
         text.text = "";
 
         return new TraitRowView
@@ -176,12 +179,13 @@ public class TraitManager : MonoBehaviour
             {
                 continue;
             }
+
             UnitTeam team = occupant.GetComponent<UnitTeam>();
 
-if (team != null && team.Team != BattleTeamType.Player)
-{
-    continue;
-}
+            if (team != null && team.Team != BattleTeamType.Player)
+            {
+                continue;
+            }
 
             string championKey = identity.ChampionData.championName;
 
@@ -195,14 +199,14 @@ if (team != null && team.Team != BattleTeamType.Player)
         }
 
         foreach (TraitType trait in traitOrder)
-{
-    int count = uniqueChampionsByTrait[trait].Count;
+        {
+            int count = uniqueChampionsByTrait[trait].Count;
 
-    TraitBonusRuntime.SetTraitCount(trait, count);
-    UpdateTraitRow(trait, count);
-}
+            TraitBonusRuntime.SetTraitCount(trait, count);
+            UpdateTraitRow(trait, count);
+        }
 
-RefreshBoardUnitHealth();
+        RefreshBoardUnitHealth();
     }
 
     private void AddTrait(Dictionary<TraitType, HashSet<string>> dictionary, TraitType trait, string championKey)
@@ -235,7 +239,7 @@ RefreshBoardUnitHealth();
 
         row.text.text =
             $"<b>{GetTraitDisplayName(trait)}</b>  {countText}\n" +
-            $"<size=10>{effectText}</size>";
+            $"<size=17>{effectText}</size>";              // FIX: size tag 10 → 14
 
         row.background.color = active ? HexToColor("#1E293BE6") : HexToColor("#0F172A99");
         row.icon.color = active ? GetTraitColor(trait) : HexToColor("#475569FF");
@@ -417,36 +421,37 @@ RefreshBoardUnitHealth();
         public Image icon;
         public TextMeshProUGUI text;
     }
+
     private void RefreshBoardUnitHealth()
-{
-    GridOccupant[] occupants = FindObjectsOfType<GridOccupant>();
-
-    foreach (GridOccupant occupant in occupants)
     {
-        if (occupant == null)
+        GridOccupant[] occupants = FindObjectsOfType<GridOccupant>();
+
+        foreach (GridOccupant occupant in occupants)
         {
-            continue;
-        }
+            if (occupant == null)
+            {
+                continue;
+            }
 
-        if (boardGrid != null && occupant.CurrentGrid != boardGrid)
-        {
-            continue;
-        }
+            if (boardGrid != null && occupant.CurrentGrid != boardGrid)
+            {
+                continue;
+            }
 
-        UnitTeam team = occupant.GetComponent<UnitTeam>();
+            UnitTeam team = occupant.GetComponent<UnitTeam>();
 
-        if (team != null && team.Team != BattleTeamType.Player)
-        {
-            continue;
-        }
+            if (team != null && team.Team != BattleTeamType.Player)
+            {
+                continue;
+            }
 
-        UnitHealth health = occupant.GetComponent<UnitHealth>();
+            UnitHealth health = occupant.GetComponent<UnitHealth>();
 
-        if (health != null)
-        {
-            bool healToFull = !CombatManager.IsCombatRunning;
-            health.RefreshFromIdentity(healToFull);
+            if (health != null)
+            {
+                bool healToFull = !CombatManager.IsCombatRunning;
+                health.RefreshFromIdentity(healToFull);
+            }
         }
     }
-}
 }

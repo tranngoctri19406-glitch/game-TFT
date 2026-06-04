@@ -44,7 +44,8 @@ public class BossRunManager : MonoBehaviour
     private bool runEnded;
     private bool isResolvingCombat;
 
-    private readonly Dictionary<GameObject, SavedUnitSlot> savedPlayerSlots = new Dictionary<GameObject, SavedUnitSlot>();
+    private readonly Dictionary<GameObject, SavedUnitSlot> savedPlayerSlots =
+        new Dictionary<GameObject, SavedUnitSlot>();
 
     public RoundState CurrentState => currentState;
     public int CurrentStageNumber => currentStageIndex + 1;
@@ -138,7 +139,13 @@ public class BossRunManager : MonoBehaviour
 
         if (currentState == RoundState.Combat)
         {
-            ForceEndCurrentCombat();
+            Debug.Log("[BossRunManager] Combat đang chạy, không bấm Đánh thêm.");
+            return;
+        }
+
+        if (currentState == RoundState.Result)
+        {
+            Debug.Log("[BossRunManager] Đang ở trạng thái kết quả, không bắt đầu combat.");
             return;
         }
     }
@@ -169,23 +176,25 @@ public class BossRunManager : MonoBehaviour
             return;
         }
 
+        if (combatManager == null)
+        {
+            Debug.LogError("[BossRunManager] CombatManager NULL - chưa gán CombatManager.");
+            return;
+        }
+
+        if (monsterSpawner == null)
+        {
+            Debug.LogError("[BossRunManager] MonsterSpawner NULL - chưa gán MonsterSpawner.");
+            return;
+        }
+
         isResolvingCombat = false;
         combatElapsedTime = 0f;
 
         SavePlayerUnitSlots();
         HealPlayerUnitsOnly();
 
-        bool spawnedSuccessfully = false;
-
-        if (monsterSpawner != null)
-        {
-            spawnedSuccessfully = monsterSpawner.SpawnStage(stageData);
-        }
-        else
-        {
-            Debug.LogWarning("[BossRunManager] Missing MonsterSpawner.");
-            return;
-        }
+        bool spawnedSuccessfully = monsterSpawner.SpawnStage(stageData);
 
         if (!spawnedSuccessfully)
         {
@@ -205,16 +214,22 @@ public class BossRunManager : MonoBehaviour
 
         SetState(RoundState.Combat);
 
-        if (combatManager != null)
+        if (printDebug)
         {
-            combatManager.StartCombat();
+            UnitCombat[] allCombats = FindObjectsOfType<UnitCombat>();
+            Debug.Log("[DEBUG] Tổng UnitCombat tìm thấy: " + allCombats.Length);
+
+            foreach (UnitCombat unitCombat in allCombats)
+            {
+                if (unitCombat != null)
+                {
+                    Debug.Log($"[DEBUG] {unitCombat.name} | Team: {unitCombat.Team} | Alive: {unitCombat.IsAlive}");
+                }
+            }
         }
-        else
-        {
-            Debug.LogWarning("[BossRunManager] Missing CombatManager.");
-            SetState(RoundState.Planning);
-            return;
-        }
+
+        Debug.Log("[BossRunManager] Gọi CombatManager.StartCombat()");
+        combatManager.StartCombat();
 
         if (printDebug)
         {
@@ -229,9 +244,11 @@ public class BossRunManager : MonoBehaviour
             return;
         }
 
+        Debug.Log("[BossRunManager] ForceEndCurrentCombat được gọi.");
+
         if (combatManager != null)
         {
-            combatManager.ForceEndCombat();
+            combatManager.EndCombat(CombatResult.Draw);
         }
         else
         {
@@ -248,6 +265,11 @@ public class BossRunManager : MonoBehaviour
 
         bool hasPlayerAlive = HasAlivePlayerOnBoard();
         bool hasEnemyAlive = HasAliveEnemy();
+
+        if (printDebug)
+        {
+            Debug.Log($"[BossRunManager] CheckCombatEnd | PlayerAlive: {hasPlayerAlive} | EnemyAlive: {hasEnemyAlive}");
+        }
 
         if (hasPlayerAlive && hasEnemyAlive)
         {
@@ -269,28 +291,10 @@ public class BossRunManager : MonoBehaviour
         Debug.LogWarning("[BossRunManager] Không tìm thấy cả player lẫn enemy. Không cho qua màn để tránh lỗi nhảy vòng.");
     }
 
-   private void OnCombatEnded(CombatResult result)
-{
-    // Không xử lý CombatEnded nữa.
-    // BossRunManager sẽ tự kiểm tra thắng/thua trong Update bằng AutoCheckCombatEnd().
-}
-
-    private bool CheckPlayerLost(CombatResult result)
+    private void OnCombatEnded(CombatResult result)
     {
-        if (result == CombatResult.EnemyWin)
-        {
-            return true;
-        }
-
-        if (result == CombatResult.PlayerWin)
-        {
-            return false;
-        }
-
-        bool hasPlayerAliveOnBoard = HasAlivePlayerOnBoard();
-        bool hasEnemyAlive = HasAliveEnemy();
-
-        return !hasPlayerAliveOnBoard && hasEnemyAlive;
+        // Không xử lý thắng/thua ở event này.
+        // BossRunManager tự kiểm tra trong Update bằng AutoCheckCombatEnd().
     }
 
     private bool HasAlivePlayerOnBoard()
@@ -386,7 +390,7 @@ public class BossRunManager : MonoBehaviour
 
         if (combatManager != null && CombatManager.IsCombatRunning)
         {
-            combatManager.ForceEndCombat();
+            combatManager.EndCombat(result);
         }
 
         if (playerLost)
@@ -516,7 +520,7 @@ public class BossRunManager : MonoBehaviour
             if (occupant == null)
             {
                 unitObject.transform.position = slot.position;
-                unitObject.transform.rotation = Quaternion.identity;
+                unitObject.transform.rotation = slot.rotation;
                 continue;
             }
 
@@ -537,7 +541,7 @@ public class BossRunManager : MonoBehaviour
                 unitObject.transform.position = slot.position;
             }
 
-            unitObject.transform.rotation = Quaternion.identity;
+            unitObject.transform.rotation = slot.rotation;
         }
 
         savedPlayerSlots.Clear();
@@ -662,7 +666,9 @@ public class BossRunManager : MonoBehaviour
 
         if (stageText != null)
         {
-            stageText.text = stageData != null ? $"Màn {CurrentStageNumber}/{totalStages}" : "Màn ?/?";
+            stageText.text = stageData != null
+                ? $"Màn {CurrentStageNumber}/{totalStages}"
+                : "Màn ?/?";
         }
 
         if (livesText != null)

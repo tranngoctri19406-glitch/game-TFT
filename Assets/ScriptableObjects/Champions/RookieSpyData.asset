@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fee25da1a23de584689951f3ce365dec, type: 3}
   m_Name: RookieSpyData
   m_EditorClassIdentifier: 
-  championName: RookieSpyData
+  championName: Rookie Spy
   cost: 1
   trait1: 1
   trait2: 2
@@ -20,14 +20,14 @@ MonoBehaviour:
   traitColor: {r: 1, g: 1, b: 1, a: 1}
   maxHealth: 550
   attackDamage: 45
-  armor: 25
+  armor: 18
   magicResist: 25
-  attackSpeed: 0.75
-  attackRange: 1.5
+  attackSpeed: 0.9
+  attackRange: 4
   startingMana: 0
   maxMana: 70
   skillName: Tracking Shot
   skillDescription: "G\xE2y s\xE1t th\u01B0\u01A1ng v\u1EADt l\xFD l\xEAn m\u1EE5c
     ti\xEAu hi\u1EC7n t\u1EA1i."
-  unitPrefab: {fileID: 390102376696738042, guid: 68fd72e7e5945dd40b920829f6e06447,
+  unitPrefab: {fileID: 6290624281976906185, guid: 1bff945c7ec57af48a810f56705fbea0,
     type: 3}

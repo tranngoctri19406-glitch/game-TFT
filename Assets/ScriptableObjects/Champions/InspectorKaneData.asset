@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fee25da1a23de584689951f3ce365dec, type: 3}
   m_Name: InspectorKaneData
   m_EditorClassIdentifier: 
-  championName: InspectorKaneData
+  championName: Inspector Kane
   cost: 3
   trait1: 1
   trait2: 4
   portrait: {fileID: 21300000, guid: 0dcee9544af58d041af088e973b369e6, type: 3}
   traitColor: {r: 1, g: 1, b: 1, a: 1}
-  maxHealth: 850
-  attackDamage: 50
-  armor: 45
+  maxHealth: 820
+  attackDamage: 65
+  armor: 32
   magicResist: 25
-  attackSpeed: 0.6
-  attackRange: 1.5
+  attackSpeed: 0.78
+  attackRange: 1.8
   startingMana: 0
   maxMana: 100
   skillName: Suppression Field
   skillDescription: Suppression Field something
-  unitPrefab: {fileID: 390102376696738042, guid: 68fd72e7e5945dd40b920829f6e06447,
+  unitPrefab: {fileID: 8636457131388213857, guid: d9f4786590ed1e041a85f2959a9b0127,
     type: 3}

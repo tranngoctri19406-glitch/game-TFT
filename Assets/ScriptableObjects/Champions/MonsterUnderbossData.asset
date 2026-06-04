@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fee25da1a23de584689951f3ce365dec, type: 3}
   m_Name: MonsterUnderbossData
   m_EditorClassIdentifier: 
-  championName: TommyTwoGunsData
+  championName: Tommy Two Guns
   cost: 2
   trait1: 0
   trait2: 2
   portrait: {fileID: 21300000, guid: 8df7428a428b1a743bf24466ae489613, type: 3}
   traitColor: {r: 1, g: 1, b: 1, a: 1}
   maxHealth: 600
-  attackDamage: 65
+  attackDamage: 70
   armor: 20
   magicResist: 25
-  attackSpeed: 0.8
-  attackRange: 1.5
+  attackSpeed: 0.9
+  attackRange: 4.2
   startingMana: 0
   maxMana: 90
   skillName: Double Shot
   skillDescription: Shot double times
-  unitPrefab: {fileID: 390102376696738042, guid: 68fd72e7e5945dd40b920829f6e06447,
+  unitPrefab: {fileID: 1058855594891617527, guid: f97be5fa793404544b8de45a804ee9f3,
     type: 3}

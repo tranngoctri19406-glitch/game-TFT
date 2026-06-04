@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2433362429031068484}
   - component: {fileID: 8512182002978766647}
   - component: {fileID: -6721899604024760235}
+  - component: {fileID: 1063977661295968709}
   m_Layer: 0
   m_Name: Unit_MafiaThug
   m_TagString: Untagged
@@ -89,6 +90,7 @@ MonoBehaviour:
   validGrids:
   - {fileID: 0}
   - {fileID: 0}
+  boardUnitLimitManager: {fileID: 0}
   dragMouseButton: 1
   dragPlaneY: 0
   dragLiftY: 0.75
@@ -107,6 +109,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   championData: {fileID: 11400000, guid: ede9f51581b58984e92c4bd3d99b5bb4, type: 2}
+  starLevel: 1
+--- !u!114 &1063977661295968709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390102376696738042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23d17ffc1a306745b7d9c80480f6119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visualRoot: {fileID: 0}
+  weaponRoot: {fileID: 0}
+  idleBobAmount: 0.035
+  idleBobSpeed: 2.2
+  moveBobAmount: 0.07
+  moveBobSpeed: 9
+  moveTiltAmount: 5
+  attackDuration: 0.22
+  meleeLungeDistance: 0.28
+  rangedRecoilDistance: 0.18
+  rangedAttackThreshold: 2.5
+  weaponSwingAngle: 55
+  hitDuration: 0.12
+  hitShakeAmount: 0.08
+  deathDuration: 0.35
+  deathFallAngle: 82
 --- !u!1 &3146597102559368038
 GameObject:
   m_ObjectHideFlags: 0

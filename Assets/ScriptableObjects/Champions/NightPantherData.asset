@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fee25da1a23de584689951f3ce365dec, type: 3}
   m_Name: NightPantherData
   m_EditorClassIdentifier: 
-  championName: NightPantherData
-  cost: 1
+  championName: Night Panther
+  cost: 4
   trait1: 3
   trait2: 4
   portrait: {fileID: 21300000, guid: 2f36672c1fc30634e8c69b43acc6e4a2, type: 3}
   traitColor: {r: 1, g: 1, b: 1, a: 1}
-  maxHealth: 750
-  attackDamage: 90
-  armor: 30
+  maxHealth: 760
+  attackDamage: 92
+  armor: 24
   magicResist: 25
-  attackSpeed: 1.05
-  attackRange: 1.5
+  attackSpeed: 1.1
+  attackRange: 1.6
   startingMana: 0
   maxMana: 100
   skillName: Shadow Pounce
   skillDescription: Shadow Pounce punch anyone
-  unitPrefab: {fileID: 390102376696738042, guid: 68fd72e7e5945dd40b920829f6e06447,
+  unitPrefab: {fileID: 3493070744940925412, guid: 1c65ff5dc2df9a844acb6dd176f70886,
     type: 3}

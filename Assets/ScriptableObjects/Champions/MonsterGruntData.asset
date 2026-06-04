@@ -28,5 +28,5 @@ MonoBehaviour:
   maxMana: 100
   skillName: Double Shot
   skillDescription: Shot double times
-  unitPrefab: {fileID: 390102376696738042, guid: 68fd72e7e5945dd40b920829f6e06447,
+  unitPrefab: {fileID: 8349652385622366315, guid: 6f322b20a5d82374588d438db04abf8a,
     type: 3}

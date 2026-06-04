@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fee25da1a23de584689951f3ce365dec, type: 3}
   m_Name: RazorKidData
   m_EditorClassIdentifier: 
-  championName: RazorKidData
+  championName: Razor Kid
   cost: 3
   trait1: 3
   trait2: 1
   portrait: {fileID: 21300000, guid: 0490ecfebc5ffeb44a01d12a3fc4ad1e, type: 3}
   traitColor: {r: 1, g: 1, b: 1, a: 1}
   maxHealth: 650
-  attackDamage: 55
-  armor: 25
+  attackDamage: 82
+  armor: 22
   magicResist: 25
   attackSpeed: 1
-  attackRange: 1.5
+  attackRange: 1.6
   startingMana: 0
   maxMana: 90
   skillName: Razor Dash
   skillDescription: Razor Dash dash
-  unitPrefab: {fileID: 390102376696738042, guid: 68fd72e7e5945dd40b920829f6e06447,
+  unitPrefab: {fileID: 1777636401904289080, guid: 6a8b054cd5635534f9619cc891b2bbe6,
     type: 3}
